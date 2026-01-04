@@ -1,0 +1,1 @@
+web: cd api/p1 && gunicorn p1.wsgi:application

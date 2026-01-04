@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ML Prediction</title>
+</head>
+<body>
+
+    <h2>Study Hours → Marks Prediction</h2>
+
+    <!-- Input -->
+    <label>Enter Study Hours:</label><br>
+    <input type="number" id="hours"><br><br>
+
+    <!-- Button -->
+    <button onclick="predict()">Predict</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function predict() {
+
+            // 1️⃣ Input value
+            let hours = document.getElementById("hours").value;
+
+            // 2️⃣ API call
+            fetch("/predict/", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    study_hours: Number(hours)
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                // 3️⃣ Show result
+                document.getElementById("result").innerText =
+                    "Predicted Marks: " + data.predicted_marks;
+            })
+            .catch(error => {
+                console.log(error);
+            });
+        }
+    </script>
+
+</body>
+</html>
